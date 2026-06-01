@@ -1,0 +1,7 @@
+const menu=document.querySelector('.menu'),links=document.querySelector('.links'); if(menu){menu.onclick=()=>links.classList.toggle('open')}
+document.querySelectorAll('.reveal').forEach(el=>{new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('show')}),{threshold:.12}).observe(el)});
+document.querySelectorAll('[data-filter]').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('[data-filter]').forEach(b=>b.classList.remove('active'));btn.classList.add('active');const f=btn.dataset.filter;document.querySelectorAll('[data-cat]').forEach(card=>card.style.display=(f==='all'||card.dataset.cat===f)?'block':'none')}));
+const search=document.querySelector('#localSearch'); if(search){search.addEventListener('input',()=>{const q=search.value.toLowerCase();document.querySelectorAll('.item').forEach(i=>i.style.display=i.textContent.toLowerCase().includes(q)?'block':'none')})}
+document.querySelectorAll('.accordion button').forEach(b=>b.onclick=()=>b.nextElementSibling.classList.toggle('open'));
+const lb=document.querySelector('.lightbox'); document.querySelectorAll('.shot img').forEach(img=>img.onclick=()=>{lb.querySelector('img').src=img.src;lb.classList.add('open')}); if(lb){lb.onclick=e=>{if(e.target===lb||e.target.className==='close')lb.classList.remove('open')}}
+const path=location.pathname.split('/').pop()||'index.html';document.querySelectorAll('.links a').forEach(a=>{if(a.getAttribute('href')===path)a.classList.add('active')});
